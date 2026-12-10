@@ -38,9 +38,11 @@ async function list(id,notice=''){
   message(notice)
   $('summary').textContent=rows.length?'Найдено: '+rows.length:'Ничего не найдено. Измените условия поиска.'
   for(const b of rows){
-   const el=document.createElement('button')
-   el.className='booking';el.dataset.id=b.id
-   el.innerHTML='<span><b>'+html(b.title)+'</b><small>№ '+b.id+' · '+html(b.equipment)+' × '+b.qty+'</small></span><span class="badge bg-'+({new:'blue',held:'teal',done:'secondary'}[b.status])+'-lt">'+state[b.status]+'</span>'
+   const el=document.createElement('tr')
+   el.className='booking'
+   el.dataset.id=b.id
+   el.innerHTML='<td>'+b.id+'</td><td><button type="button" class="open">'+html(b.title)+'</button></td>'+
+    '<td>'+html(b.equipment)+'</td><td>'+b.qty+'</td><td>'+state[b.status]+'</td>'
    el.onclick=()=>show(b.id);$('rows').append(el)
   }
   if(rows.length)await show(rows.find(b=>b.id===id)?.id||rows[0].id)

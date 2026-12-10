@@ -1,3 +1,48 @@
-body{background:#f3f5f8;color:#162a3f}main.container-xl,.navbar .container-xl{max-width:1160px}.brand{color:#075e58;font-size:25px;font-weight:800;letter-spacing:-1px}.navbar{background:white;padding:14px 0}.navbar nav{display:flex;gap:26px}.navbar nav a{color:#526478;font-weight:600}.navbar [aria-current]{color:#06685e;border-bottom:2px solid}.btn-primary{background:#086b61;border-color:#086b61;color:white}.filters,.workspace{display:grid;gap:14px}.filters{grid-template-columns:1.5fr repeat(3,1fr) auto}.workspace{grid-template-columns:1.35fr 1fr;align-items:start}.booking{display:flex;align-items:center;justify-content:space-between;width:100%;padding:18px;margin-bottom:10px;text-align:left;border:1px solid #dce2e8;background:white;border-radius:10px;color:inherit;gap:8px}.booking.active{border-color:#078579;box-shadow:inset 4px 0 #078579}.booking b{display:block;font-size:16px;margin-bottom:4px}small{color:#596d81}.booking span:first-child,aside,section{min-width:0;overflow-wrap:anywhere}.card{border-radius:10px}.card-body{padding:20px}.badge{padding:6px 9px}.actions{display:flex;flex-wrap:wrap;gap:8px}dialog{width:min(430px,94vw);border:0;padding:24px;border-radius:14px;color:inherit}dialog::backdrop{background:#15263188}label{display:block;margin-bottom:12px}input:not([type=hidden]){max-width:100%}form p input{display:block;width:100%;padding:7px}progress{accent-color:#088579;width:100%}#detail:empty,#msg:empty{display:none}#detail{white-space:normal}#detail li{margin:9px 0}.navbar form span{display:inline-block;max-width:120px;overflow:hidden;vertical-align:middle}
-@media(max-width:960px){.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}.workspace{grid-template-columns:1fr 1fr}.booking{align-items:start;flex-direction:column}}
-@media(max-width:680px){.workspace{grid-template-columns:1fr}.navbar nav{order:3;width:100%;justify-content:space-around;margin-top:12px}.booking{flex-direction:row;align-items:center;padding:12px}.filters,.card-body{padding:12px;gap:8px}.form-select{font-size:13px}.container-xl{padding-inline:14px}.workspace:has(#detail:not(:empty)) #rows{max-height:230px;overflow:auto}}
+body { background:white; color:#24282e; font-family:Arial,sans-serif; }
+.container-xl {max-width:1140px}
+.navbar {background:#f5f6f7; border-bottom:1px solid #ddd; box-shadow:none}
+.brand {font-size:18px; font-weight:bold; color:#23272c}
+nav {display:flex; gap:22px}
+nav [aria-current] {font-weight:bold; text-decoration:underline}
+.navbar form span {display:inline-block; max-width:130px; overflow:hidden; vertical-align:middle}
+h1 {font-size:23px}
+h2 {font-size:19px}
+.btn,.card,.form-control,.form-select,.alert {border-radius:3px; box-shadow:none}
+.filters {display:grid; grid-template-columns:1.4fr repeat(3,1fr) auto; gap:8px}
+.workspace {display:grid; grid-template-columns:1.9fr 1fr; align-items:start; gap:20px}
+section,aside,td {min-width:0; overflow-wrap:anywhere}
+.table {font-size:14px; margin:0}
+.table thead th {text-transform:none; letter-spacing:0; color:#343a40; font-size:14px; background:#f2f3f5}
+.table td,.table th {padding:10px; vertical-align:middle}
+.booking {cursor:pointer}
+.booking.active td {background:#e9f2fd}
+.open {padding:0; border:0; background:none; color:#165db0; text-align:left; text-decoration:underline; overflow-wrap:anywhere}
+small {color:#5f6771}
+#detail {padding:16px}
+#detail li {margin-bottom:9px}
+#detail:empty,#msg:empty,.scroll:has(#rows:empty) {display:none}
+.actions {display:flex; flex-wrap:wrap; gap:6px}
+dialog {width:min(420px,94vw); border:1px solid #adb5bd; padding:22px; border-radius:4px}
+dialog::backdrop {background:#0006}
+label {display:block; margin-bottom:12px}
+form p input {display:block; width:100%; padding:7px; border:1px solid #aaa}
+@media(max-width:960px) {
+ .filters {grid-template-columns:1fr 1fr}
+ .filters input {grid-column:1/-1}
+ .workspace {grid-template-columns:1.5fr 1fr; gap:12px}
+ .table td,.table thead th {font-size:13px; padding:6px}
+}
+@media(max-width:700px) {
+ .navbar nav {order:3; width:100%; margin-top:12px}
+ .brand {font-size:15px}
+ .navbar form span {max-width:65px}
+ .workspace {grid-template-columns:1fr}
+ .scroll {max-height:250px; overflow:auto}
+ .form-select {font-size:13px}
+ .table td,.table thead th {font-size:12px; padding:5px 3px; white-space:normal}
+ .table {table-layout:fixed}
+ .booking td:first-child,.scroll th:first-child {width:8%}
+ .scroll th:nth-child(2) {width:32%}
+ .scroll th:nth-child(4) {width:10%}
+ .scroll th:nth-child(5) {width:23%}
+}
