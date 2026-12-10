@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% load static %}{% block body %}
+<div class="d-flex justify-content-between align-items-center mb-3"><div><div class="subheader">Прокат техники</div><h1 class="mb-0">Мои заявки</h1></div><button class="btn btn-primary" id="add">+ Заявка</button></div>
+{% include 'filters.html' %}
+<div id="msg" role="status"></div><div class="workspace"><section><div id="summary" class="mb-2 text-secondary"></div><div id="rows"></div></section><aside id="detail" class="card card-body"></aside></div>
+<dialog id="editor"><form id="entry">{% csrf_token %}<h2 id="formtitle"></h2>
+<label>Название съёмки<input class="form-control" id="title" required maxlength="80"></label>
+<label>Техника<select class="form-select" id="gear"></select></label>
+<label>Количество<input class="form-control" id="qty" type="number" value="1" min="1" required></label>
+<label>Заметка<textarea class="form-control" id="note" maxlength="350"></textarea></label><p id="error" role="alert" class="text-danger"></p>
+<button class="btn btn-primary">Сохранить</button> <button class="btn" type="button" onclick="this.closest('dialog').close()">Отмена</button></form></dialog>
+<dialog id="confirm"><h2>Удалить заявку?</h2><p id="target"></p><button class="btn btn-danger" id="yes">Удалить</button> <button class="btn" id="no">Отмена</button></dialog>
+<script src="{% static 'desk.js' %}"></script>{% endblock %}

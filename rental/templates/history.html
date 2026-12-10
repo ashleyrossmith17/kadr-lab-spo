@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block body %}<h1>Моя история</h1><div class="card list-group list-group-flush">{% for e in history %}<div class="list-group-item"><small>{{ e.at|date:"d.m.Y H:i" }} · № {{ e.number }}</small><div>{{ e.action }}</div></div>{% empty %}<p class="p-3">Пока нет операций</p>{% endfor %}</div>{% endblock %}

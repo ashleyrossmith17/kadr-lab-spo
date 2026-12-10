@@ -1,0 +1,2 @@
+<header class="navbar"><div class="container-xl"><a class="brand" href="/">◩ Кадр</a><nav><a href="/" {% if section == 'desk' %}aria-current="page"{% endif %}>Заявки</a><a href="/gear/" {% if section == 'gear' %}aria-current="page"{% endif %}>Техника</a><a href="/history/" {% if section == 'history' %}aria-current="page"{% endif %}>История</a></nav>
+<form action="/logout/" method="post">{% csrf_token %}<span>{{ user.username }}</span> <button class="btn btn-sm">Выйти</button></form></div></header>

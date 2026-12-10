@@ -1,0 +1,25 @@
+databases:
+  - name: kadr-data
+    plan: free
+    region: frankfurt
+    ipAllowList: []
+services:
+  - type: web
+    name: kadr-lab-spo
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate --noinput && python manage.py seed
+    startCommand: gunicorn studio.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --access-logfile -
+    healthCheckPath: /healthz/
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.14.0"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: kadr-data
+          property: connectionString
